@@ -1,0 +1,22 @@
+# Virtual environments and local env files
+.venv/
+.env
+
+/judge_output/
+/er_output/
+
+test_endpoint.py
+
+.langgraph_api
+
+__pycache__/
+
+documentation_updates
+RawResponses
+er_paths.yaml
+
+MiniMax_vs_Qwen
+MiniMax_vs_Qwen_old
+GeminiVsMiniMax
+ee_output
+Final_Output

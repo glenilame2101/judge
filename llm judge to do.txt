@@ -1,0 +1,13 @@
+for the entity extraction we want the LLM Judge to behave different.
+
+We are trying to compare the entity extraction between 2 models, Agents K1 vs qwen3.5
+
+The data must be Retriever from the database and the connection already works but we retrieve from the wrong column in the database
+
+We must retriveve the raw_response and not the extraction_result.
+
+Another filter that must be put in place is that the raw_response must be a valid response because there is many rows that are simply marked with <|COMPLETE|> or they are just empty. These rows must not be compared at all, just skip loading them at first place.
+
+Then when it comes to the prompt we want to make a few adjustments. Firstly we must explicitly tell it that we are doing entity extraction out of chunks and the goal is to evaluate the raw_response.
+
+The response must be a strucutured output that can pick 3 outcomes, winner, loser, tie. So which LLM is the winner and which LLM is loser. Tie is optional when the judge decides that it ends up on a tie. Secondly, we must always have a reasoning on why the LLM Judge picked the winning LLM; what makes the winner better and what makes the loser worse than the winner. These must be answered.

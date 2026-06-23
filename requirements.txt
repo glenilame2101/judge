@@ -1,0 +1,27 @@
+# Document / ER / entity-extraction LLM-judge dependencies.
+# Install with:  pip install -r requirements.txt
+# Requires Python 3.12+.
+
+# LangGraph workflow orchestration + LangChain LLM client
+langgraph==1.1.3
+langchain-core==1.2.22
+langchain-openai==1.1.12
+
+# Structured output extraction (tool-calling fallback)
+trustcall==0.0.39
+
+# Schema validation
+pydantic==2.12.5
+
+# HTTP client (custom TLS / CA-bundle handling for the judge endpoint)
+httpx==0.28.1
+
+# Config parsing and environment variables
+PyYAML==6.0.3
+python-dotenv==1.2.2
+
+# PostgreSQL access for the ER / entity-extraction benchmarks.
+# psycopg[binary] ships the precompiled libpq; psycopg-pool backs the
+# connection pool used to fetch verbatim source chunks.
+psycopg[binary]==3.3.4
+psycopg-pool==3.3.1
